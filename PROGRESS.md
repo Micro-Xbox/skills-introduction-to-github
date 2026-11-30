@@ -15,3 +15,7 @@
 ## SideStore 安装包（同日后续）
 
 已从上述源码生成 IslandKit-0.1.0-SideStore.ipa，位于 /workspace/shared/downloads。SHA-256 为 20931c0143038d3a80db6ee94acdc23a9d49c91a0f7a8babdd8c3168c995ad37。使用 Swift 6.2、iPhoneOS 26.0 SDK、LLVM Mach-O 链接器和 compiler-rt 的 os_version_check.c 在 Linux 交叉编译，Swift 采用 -Onone。包含 arm64 真机可执行文件及原生 SwiftUI 界面。rcodesign 添加 ad hoc 签名供 SideStore 重签。已逐页核验 150 个代码页、Info.plist、6,598 个资源及 ZIP CRC。没有开发者 CMS 证书；SideStore 实际签名、安装、启动和 melonX 游戏内回读待设备验证。
+
+交付偏好：今后优先提供普通聊天中可直接下载的附件或 HTTPS 下载链接，发布前核对文件。
+
+0.1.1 已修正应用包顶层 Resources 目录引起的布局识别问题。macOS Foundation 将旧包改名为 Guest.app 后 executableURL 为 nil，新包可定位 Guest.app/IslandKit。Xcode 编译、签名结构检查、离线资源与存档回归通过。GitHub Actions 46397609748。附件 IslandKit-0.1.1-LiveContainer.ipa，SHA-256 e7c55710d9b9f94ff7c2296012fee27b3dd049778c08f8a95dbf7452011d6b14。待 LiveContainer 设备启动确认。

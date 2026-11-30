@@ -101,7 +101,7 @@ struct Editor: View {
             if let item {
                 Form {
                     Section {
-                        if let imageURL = Bundle.main.url(forResource: "\(item.id)-\(bodyID)", withExtension: "webp", subdirectory: "Resources/Previews"),
+                        if let imageURL = Bundle.main.url(forResource: "\(item.id)-\(bodyID)", withExtension: "webp", subdirectory: "Previews"),
                            let image = UIImage(contentsOfFile: imageURL.path) {
                             Image(uiImage: image).resizable().interpolation(.high).scaledToFit()
                                 .frame(maxWidth: .infinity).frame(height: 200).accessibilityLabel(item.name)
@@ -130,7 +130,7 @@ struct Editor: View {
         .onChange(of: selection) { _, _ in bodyID = item?.colors.first?.id ?? 0; quantity = 1 }
         .task {
             do {
-                guard let url = Bundle.main.url(forResource: "catalog", withExtension: "json", subdirectory: "Resources") else { throw SaveIssue("缺少家具目录。") }
+                guard let url = Bundle.main.url(forResource: "catalog", withExtension: "json") else { throw SaveIssue("缺少家具目录。") }
                 catalog = try JSONDecoder().decode([Furniture].self, from: Data(contentsOf: url))
                 selection = catalog.first?.id
             } catch { status = error.localizedDescription }
