@@ -1,0 +1,20 @@
+name: Upload IslandKit IPA
+on:
+  push:
+    paths:
+      - artifacts/IslandKit-0.1.0-SideStore.ipa
+      - .github/workflows/upload-islandkit.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify IPA checksum
+        run: echo '20931c0143038d3a80db6ee94acdc23a9d49c91a0f7a8babdd8c3168c995ad37  artifacts/IslandKit-0.1.0-SideStore.ipa' | sha256sum -c -
+      - name: Upload existing release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload islandkit-v0.1.0 artifacts/IslandKit-0.1.0-SideStore.ipa --repo "$GITHUB_REPOSITORY" --clobber
