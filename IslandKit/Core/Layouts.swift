@@ -1,0 +1,40 @@
+// Generated from NHSE FileHashRevision.REV_300.
+let layouts: [String: (size: Int, regions: [(Int, Int)])] = [
+    "main": (0x9B0E90, [
+        (0x000110, 0x1e339c),
+        (0x1e34b0, 0x3d089c),
+        (0x5b3e60, 0x037acc),
+        (0x5eb930, 0x03ce5c),
+        (0x6288a0, 0x037acc),
+        (0x660370, 0x03ce5c),
+        (0x69d2e0, 0x037acc),
+        (0x6d4db0, 0x03ce5c),
+        (0x711d20, 0x037acc),
+        (0x7497f0, 0x03ce5c),
+        (0x786760, 0x037acc),
+        (0x7be230, 0x03ce5c),
+        (0x7fb1a0, 0x037acc),
+        (0x832c70, 0x03ce5c),
+        (0x86fbe0, 0x037acc),
+        (0x8a76b0, 0x03ce5c),
+        (0x8e4620, 0x037acc),
+        (0x91c0f0, 0x03ce5c),
+        (0x958f50, 0x057f3c),
+    ]),
+    "personal": (0x74A40, [
+        (0x00110, 0x37acc),
+        (0x37be0, 0x3ce5c),
+    ]),
+    "postbox": (0x47430, [
+        (0x100, 0x4732c),
+    ]),
+    "photo_studio_island": (0x2F650, [
+        (0x100, 0x2f54c),
+    ]),
+    "profile": (0x69560, [
+        (0x100, 0x6945c),
+    ]),
+    "wherearen": (0xB8A4E0, [
+        (0x100, 0xB8A3DC),
+    ]),
+]

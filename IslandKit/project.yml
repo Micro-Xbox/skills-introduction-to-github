@@ -1,0 +1,38 @@
+name: IslandKit
+options:
+  deploymentTarget:
+    iOS: "26.0"
+targets:
+  IslandKit:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Core
+      - path: Resources/catalog.json
+        buildPhase: resources
+      - path: Resources/catalog-MIT.txt
+        buildPhase: resources
+      - path: Resources/GPL-3.0.txt
+        buildPhase: resources
+      - path: Resources/Previews
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.islandkit.editor
+        TARGETED_DEVICE_FAMILY: "2"
+        SWIFT_VERSION: "5.0"
+        SWIFT_OBJC_BRIDGING_HEADER: Core/Island.h
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: 岛屿收纳
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        MARKETING_VERSION: 0.1.1
+        CURRENT_PROJECT_VERSION: 2
+schemes:
+  IslandKit:
+    build:
+      targets:
+        IslandKit: all

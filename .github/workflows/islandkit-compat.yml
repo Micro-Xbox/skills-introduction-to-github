@@ -1,0 +1,37 @@
+name: IslandKit compatibility build
+on:
+  push:
+    branches: [islandkit/flat-bundle-0.1.1]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-26
+    defaults:
+      run:
+        working-directory: IslandKit
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+      - run: bash Tests/run.sh
+      - run: |
+          xcodegen generate
+          xcodebuild -quiet -scheme IslandKit -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/IslandKit.app Payload/
+          codesign --force --sign - --timestamp=none Payload/IslandKit.app
+          codesign --verify --strict Payload/IslandKit.app
+          test -x Payload/IslandKit.app/IslandKit
+          test ! -e Payload/IslandKit.app/Resources
+          ditto -c -k --keepParent Payload IslandKit-0.1.1-LiveContainer.ipa
+      - name: Check guest executable lookup after renaming the .app directory
+        run: |
+          mkdir -p /tmp/islandkit-test/{old,new}
+          unzip -q ../artifacts/IslandKit-0.1.0-SideStore.ipa -d /tmp/islandkit-test/old
+          mv /tmp/islandkit-test/old/Payload/IslandKit.app /tmp/islandkit-test/old/Guest.app
+          cp -R Payload/IslandKit.app /tmp/islandkit-test/new/Guest.app
+          swift Tests/check-bundle.swift /tmp/islandkit-test/old/Guest.app /tmp/islandkit-test/new/Guest.app
+      - name: Attach compatibility build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload islandkit-v0.1.0 IslandKit-0.1.1-LiveContainer.ipa
