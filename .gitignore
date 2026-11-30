@@ -1,0 +1,5 @@
+build/
+IslandKit.xcodeproj/
+Payload/
+*.ipa
+.DS_Store
