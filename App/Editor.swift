@@ -90,7 +90,7 @@ struct Editor: View {
                 if busy { ProgressView() }
                 if !status.isEmpty { Text(status).font(.callout).accessibilityLabel("状态，"+status) }
             }
-            .navigationTitle("岛屿收纳")
+            .navigationTitle("森屿 · IslandKit")
         } content: {
             List(visible, selection: $selection) { furniture in
                 Text(furniture.name).tag(furniture.id)
