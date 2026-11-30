@@ -11,3 +11,7 @@
 1. 在 GitHub 仓库触发 .github/workflows/ipad.yml。本次从空工作区开始，本机无 Xcode，GitHub CLI 凭据无效。当前已通过 Swift 核心编译和 SwiftUI 源文件语法解析；Apple SDK 类型检查、macOS CommonCrypto 回归、IPA 生成及签名安装待验证。
 2. 在 13 英寸 M4 iPad 横屏实际走一遍 Files 文件夹导入、三栏选材、批量修改、备份恢复和导出。当前 UI 对文件夹提供读写交互；ZIP 先在「文件」解压。
 3. 使用来自 melonX 的 3.0.3 副本运行 Tests/run.sh，再在 melonX 中载入导出副本，核实收纳数量、颜色与再次保存。公开样本的来源未注明 melonX。目录覆盖范围取决于当前家具表；3.0 新增家具尚未系统核全。
+
+## SideStore 安装包（同日后续）
+
+已从上述源码生成 IslandKit-0.1.0-SideStore.ipa，位于 /workspace/shared/downloads。SHA-256 为 20931c0143038d3a80db6ee94acdc23a9d49c91a0f7a8babdd8c3168c995ad37。使用 Swift 6.2、iPhoneOS 26.0 SDK、LLVM Mach-O 链接器和 compiler-rt 的 os_version_check.c 在 Linux 交叉编译，Swift 采用 -Onone。包含 arm64 真机可执行文件及原生 SwiftUI 界面。rcodesign 添加 ad hoc 签名供 SideStore 重签。已逐页核验 150 个代码页、Info.plist、6,598 个资源及 ZIP CRC。没有开发者 CMS 证书；SideStore 实际签名、安装、启动和 melonX 游戏内回读待设备验证。
